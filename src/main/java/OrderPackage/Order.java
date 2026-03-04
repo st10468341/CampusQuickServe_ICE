@@ -52,4 +52,22 @@ public class Order {
     public double calculateTotal() {
         return (calculateSubtotal() - calculateDiscount()) + calculateVAT();
     }
+    
+    public String generateReceipt() {
+        return "========== ORDER RECEIPT ==========\n"
+             + "Customer Name  : " + customerName + "\n"
+             + "Student Number : " + studentNumber + "\n"
+             + "-----------------------------------\n"
+             + "Item           : " + itemOrdered + "\n"
+             + "Quantity       : " + quantity + "\n"
+             + String.format("Price per Item : R%.2f%n", pricePerItem)
+             + "-----------------------------------\n"
+             + String.format("Subtotal       : R%.2f%n", calculateSubtotal())
+             + String.format("Discount (10%%) : R%.2f%n", calculateDiscount())
+             + String.format("VAT (15%%)      : R%.2f%n", calculateVAT())
+             + String.format("TOTAL          : R%.2f%n", calculateTotal())
+             + "===================================";
+    }
 }
+
+    // ------------------------END OF FILE----------------------------------------------

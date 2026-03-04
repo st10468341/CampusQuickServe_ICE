@@ -27,7 +27,13 @@ public class QuickServeApp {
                     "Input Error", JOptionPane.ERROR_MESSAGE);
         }
         }
-        // creating new object
+        //Creating new object
         Order order = new Order(customerName, studentNumber, itemOrdered, quantity, pricePerItem);
+        
+        //Call methods and display receipt
+        String receipt = order.generateReceipt();
+        System.out.println(receipt);
     }
 }
+
+    // ------------------------END OF FILE----------------------------------------------
